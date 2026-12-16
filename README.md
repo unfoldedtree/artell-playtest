@@ -20,4 +20,4 @@ Use Try a move → Wall practice for a clear start near the storefront.
 - Hold jump and move toward a wall to climb and vault an intact roof. Release jump to drop.
 - Sprint parallel to the wall and jump to run sideways. From a climb, turn sideways and hold sprint. Tap jump again to kick away.
 - Punch during a wall run to breach the building. Sprint into a wall on the ground to smash through as before.
-- Try a move → Sidewalk places a pedestrian in front of you. Use the usual punch, grab and throw controls. People follow local sidewalk routes and flee nearby destruction. The Pedestrians menu offers optional comic gore and saves your choice.
+- Try a move → Sidewalk places a pedestrian in front of you. Use the usual punch, grab and throw controls. People follow local sidewalk routes and flee nearby destruction. Comic gore is on by default. Select Pedestrians for no gore or No pedestrians to disable the crowd. Your choice is saved on this device.

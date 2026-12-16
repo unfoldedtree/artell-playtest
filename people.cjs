@@ -8,6 +8,8 @@ await p.waitForFunction(()=>window.readTrial,null,{polling:100,timeout:60000})
 await p.addStyleTag({content:'#stat{visibility:hidden}'})
 const k=p.keyboard,assert=require('node:assert/strict'),go=n=>p.evaluate(n=>nextFrames(n),n),read=()=>p.evaluate(()=>readTrial())
 await go(8)
+assert.equal(await p.inputValue('#crowd'),'ink')
+await p.selectOption('#crowd','people')
 const demo=async()=>{await p.selectOption('#crash','walkers');await go(4)}
 await demo();console.log((await read()).crowd)
 await p.screenshot({path:'walker.jpg'})
