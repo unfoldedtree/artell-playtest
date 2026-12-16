@@ -25,23 +25,6 @@ jobs:
           node-version: 24
       - run: npm install --no-save --no-audit --no-fund playwright@1.62.1
       - run: node ${{ matrix.suite }}.cjs
-  full:
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    # Full rendering follows every passing main build in parallel with Pages.
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [mechanics, trafficCheck, drivemobile, chaos, freight, combat, traversal, people]
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - run: npm install --no-save --no-audit --no-fund playwright@1.62.1
-      - run: node ${{ matrix.suite }}.cjs
   package:
     if: github.ref == 'refs/heads/main'
     needs: test

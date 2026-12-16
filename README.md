@@ -27,3 +27,9 @@ Use Try a move → Wall practice for a clear start near the storefront.
 Use Try a move → Sidewalk. Face the pedestrian and press G, LB or Lift for a one-handed hold. Press again to throw. Hold and release punch for a charged hit. Comic gore adds impact spray, severed arms on heavy impacts, and temporary wall and pavement stains. Select Pedestrians to turn off gore.
 
 The pedestrian uses [Casual Walker](https://tevy.dev/models/casual-walker) by tevy.dev (CC0), with adapted animation, geometry and comic shading.
+
+## Release checks
+
+The ARTELL playtest workflow gates Pages on eight gameplay suites and a visual smoke test. All gameplay assertions and simulation steps run. Checkpoint mode suppresses intermediate WebGL draws during scripted advances. The visual test uses normal rendering on desktop and mobile layouts. Timing numbers from checkpoint mode are unsuitable for performance profiling.
+
+After a successful main release, ARTELL full render checks out that exact revision and repeats the original eight suites with full drawing. This separate result does not block publication or roll it back. Inspect failures in Actions. Both workflows can be started manually. The ci/benchmark-checkpoints branch runs the quick checks without deploying.

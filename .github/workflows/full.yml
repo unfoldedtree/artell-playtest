@@ -1,0 +1,31 @@
+name: ARTELL full render
+on:
+  workflow_run:
+    workflows: ["ARTELL playtest"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [mechanics, trafficCheck, drivemobile, chaos, freight, combat, traversal, people]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund playwright@1.62.1
+      - run: node ${{ matrix.suite }}.cjs
