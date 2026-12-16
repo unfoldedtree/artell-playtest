@@ -21,3 +21,9 @@ Use Try a move → Wall practice for a clear start near the storefront.
 - Sprint parallel to the wall and jump to run sideways. From a climb, turn sideways and hold sprint. Tap jump again to kick away.
 - Punch during a wall run to breach the building. Sprint into a wall on the ground to smash through as before.
 - Try a move → Sidewalk places a pedestrian in front of you. Use the usual punch, grab and throw controls. People follow local sidewalk routes and flee nearby destruction. Comic gore is on by default. Select Pedestrians for no gore or No pedestrians to disable the crowd. Your choice is saved on this device.
+
+## Pedestrian update
+
+Use Try a move → Sidewalk. Face the pedestrian and press G, LB or Lift for a one-handed hold. Press again to throw. Hold and release punch for a charged hit. Comic gore adds impact spray, severed arms on heavy impacts, and temporary wall and pavement stains. Select Pedestrians to turn off gore.
+
+The pedestrian uses [Casual Walker](https://tevy.dev/models/casual-walker) by tevy.dev (CC0), with adapted animation, geometry and comic shading.
