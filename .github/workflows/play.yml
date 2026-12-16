@@ -10,7 +10,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [mechanics, trafficCheck, drivemobile, chaos, freight]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -18,17 +22,18 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --no-audit --no-fund playwright@1.62.1
-      - run: node mechanics.cjs
-      - run: node trafficCheck.cjs
-      - run: node drivemobile.cjs
-      - run: node chaos.cjs
-      - run: node freight.cjs
+      - run: node ${{ matrix.suite }}.cjs
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./site
   publish:
     if: github.ref == 'refs/heads/main'
-    needs: test
+    needs: package
     permissions:
       pages: write
       id-token: write

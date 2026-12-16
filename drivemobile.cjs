@@ -11,6 +11,6 @@ await tap('punch');await wait(()=>readTrial().autos[0][1]===1&&!readTrial().moti
 await tap('lift');await wait(()=>readTrial().carHits>0);await tap('restart')
 let button=async n=>p.evaluate(n=>window.pad={mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:16},(_,i)=>({pressed:i===n}))},n)
 await button(5);await wait(()=>readTrial().autos[0][1]===1&&!readTrial().motion)
-await button(4);await wait(()=>readTrial().carried&&!readTrial().motion);await button(-1);await p.waitForTimeout(100);await button(4);await wait(()=>readTrial().carHits>0)
+await button(4);await wait(()=>readTrial().carried&&!readTrial().motion);await button(-1);await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));await button(4);await wait(()=>readTrial().carHits>0)
 console.log('touch and standard pad passed')
 }finally{await b.close()}})()

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs')
 ;(async()=>{let b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{
-let p=await b.newPage({viewport:{width:960,height:540}})
+let p=await b.newPage({viewport:{width:384,height:216}})
 p.on('pageerror',console.log);p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(-180))})
 await p.addInitScript(()=>{let q=[],tick=10;window.requestAnimationFrame=f=>q.push(f);window.nextFrames=n=>{for(let i=0;i<n;i++){let a=q;q=[];tick+=1000/60;for(let f of a)f(tick)}}})
 await p.goto(require('url').pathToFileURL(path.resolve('./site/index.html')).href+'?n=49#test')
