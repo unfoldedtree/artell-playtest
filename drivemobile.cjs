@@ -2,6 +2,7 @@ const {chromium}=require('playwright'),path=require('path'),assert=require('asse
 ;(async()=>{let b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{
 let p=await b.newPage({isMobile:true,hasTouch:true,viewport:{width:844,height:390}}),cdp=await p.context().newCDPSession(p)
 p.setDefaultTimeout(180000);p.on('pageerror',e=>console.log(e.message))
+await require('./checkpoints.cjs')(p,'drivemobile')
 await p.addInitScript(()=>{window.pad=null;Object.defineProperty(navigator,'getGamepads',{value:()=>[window.pad]})})
 await p.goto(require('url').pathToFileURL(path.resolve('./site/index.html')).href+'#test')
 const wait=fn=>p.waitForFunction(fn,null,{timeout:60000}),read=()=>p.evaluate(()=>readTrial()),tap=id=>p.locator('#'+id).tap()
