@@ -12,3 +12,12 @@ This is a single-player prototype. Asset credits and licenses are embedded in th
 - Sprint into a vehicle for a shoulder tackle. Jump and slam with E, B or Slam for a stronger shockwave.
 - Lift with G, LB or Lift. Look to aim using the dotted guide, then press again to throw. The guide estimates the initial path before impacts.
 - Tap the FPS number to toggle frame times, draw calls and debris counts. The preference saves on this device.
+
+## Traversal and sidewalks
+
+Use Try a move → Wall practice for a clear start near the storefront.
+
+- Hold jump and move toward a wall to climb and vault an intact roof. Release jump to drop.
+- Sprint parallel to the wall and jump to run sideways. From a climb, turn sideways and hold sprint. Tap jump again to kick away.
+- Punch during a wall run to breach the building. Sprint into a wall on the ground to smash through as before.
+- Try a move → Sidewalk places a pedestrian in front of you. Use the usual punch, grab and throw controls. People follow local sidewalk routes and flee nearby destruction. The Pedestrians menu offers optional comic gore and saves your choice.

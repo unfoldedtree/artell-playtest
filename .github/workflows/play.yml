@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [mechanics, trafficCheck, drivemobile, chaos, freight, combat]
+        suite: [mechanics, trafficCheck, drivemobile, chaos, freight, combat, traversal, people]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -44,5 +44,6 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
+
 
 
