@@ -69,7 +69,7 @@ For a repeatable solo setup, open **Game → Practice a move**. Try **Semi throw
 
 Keep the host tab active. The game can migrate hosting to a remaining player when the host leaves. After a handoff, ask the new host for a fresh invitation. If a phone suspends the browser or the network blocks a connection, you may need to reconnect. The world is temporary and ends when the last player leaves.
 
-Co-op is an experimental shared simulation. Players can see one another, shared structural damage, vehicles, police, and carried objects. Small debris and visual effects can differ between devices. If something diverges, capture both views and tell us which player was hosting.
+Co-op is an experimental shared simulation. Players can see one another, shared structural damage, vehicles, police, and carried objects. The host shares the active pedestrian roster, including officers. Each device draws nearby people at a level of detail suited to its viewpoint. Carry poses and injuries travel over the connection, so fast impacts can appear a few frames apart. Small debris and visual effects can differ between devices. If something diverges, capture both views and tell us which player was hosting.
 
 Use trusted friends only. Online play uses PeerJS signaling and WebRTC. Direct connections can expose network addresses to peers. Treat the invitation as private. Remove the entire invite fragment from screenshots, logs, and bug reports. There is no public matchmaking.
 
@@ -121,5 +121,7 @@ The other suites are trafficCheck, chaos, freight, combat, traversal, and people
 3. [ARTELL full render](.github/workflows/full.yml) repeats the eight gameplay suites against the released revision with all draws enabled. This follow-up runs separately and does not automatically roll back a release. Check [Actions](https://github.com/unfoldedtree/artell-playtest/actions) for both results.
 
 ## Credits
+
+Street characters use [MakeHuman](https://www.makehumancommunity.org/) assets adapted in Blender with MPFB. The game uses a shared animation rig, packed textures and three levels of mesh detail for pedestrians and officers.
 
 The build includes adapted [Casual Walker](https://tevy.dev/models/casual-walker) by tevy.dev, Quaternius Downtown City MegaKit Standard and Universal Animation Library Standard assets under CC0, and an adapted Berserker by Fliqpy717 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the end of [the packaged HTML](site/index.html) for asset modifications, credits, and bundled software notices, including Three.js, Rapier, and PeerJS.
