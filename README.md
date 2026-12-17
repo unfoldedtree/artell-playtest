@@ -1,35 +1,125 @@
 # ARTELL playtest
 
-Open the Pages site or download site/index.html and open it in Chrome. Choose Crash demo → Semi throw to see the loaded rig in action. Demo selections reset the scene.
+**[Play ARTELL in your browser](https://unfoldedtree.github.io/artell-playtest/)** · [Release checks](https://github.com/unfoldedtree/artell-playtest/actions) · [Report a bug](https://github.com/unfoldedtree/artell-playtest/issues)
 
-Use WASD to move, F to punch and G to lift or throw. R resets the scene. On touch screens use the on-screen controls.
+ARTELL is a comic-style superhero sandbox. Play as the Brute, explore a seeded island city, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
 
-This is a single-player prototype. Asset credits and licenses are embedded in the HTML file.
+**Content warning** — The game includes violence against people and police, blood, and dismemberment. Comic gore is on by default. In **City → Pedestrians**, select **Gore off** to keep the crowd or **No pedestrians** to remove it.
 
-## Combat controls
+## First five minutes
 
-- Face the gold marker. Tap F, RB or Punch three times in rhythm for a finisher. Hold until the meter fills and release for a power punch.
-- Sprint into a vehicle for a shoulder tackle. Jump and slam with E, B or Slam for a stronger shockwave.
-- Lift with G, LB or Lift. Look to aim using the dotted guide, then press again to throw. The guide estimates the initial path before impacts.
-- Tap the FPS number to toggle frame times, draw calls and debris counts. The preference saves on this device.
+1. Open the [public playtest](https://unfoldedtree.github.io/artell-playtest/). Use the base URL for sharing the latest release. Rotate phones to landscape for more room around the touch controls.
+2. Face a parked car. Lock on, circle it with the movement stick, then hold Punch and release. Try switching to a second vehicle before the next hit.
+3. Get close to another car, lift it, then select a target down the street. Use the curved guide to aim and press Throw. A wall, obstacle, or moving target can change where the car lands.
+4. Hold Jump for height, then use Pound in the air. Try charging another jump before touchdown to keep your momentum.
+5. Open the minimap to see your island, city seed, and teammates. The world keeps moving while the full map is open.
 
-## Traversal and sidewalks
+On a phone, tap **Pause** in the upper left. On desktop, press **Esc**. The **Game** menu includes **Respawn nearby** to recover health and clear pursuit while keeping city damage. **Restart run** rebuilds the city. Practice scenes also restart the run.
 
-Use Try a move → Wall practice for a clear start near the storefront.
+## Controls
 
-- Hold jump and move toward a wall to climb and vault an intact roof. Release jump to drop.
-- Sprint parallel to the wall and jump to run sideways. From a climb, turn sideways and hold sprint. Tap jump again to kick away.
-- Punch during a wall run to breach the building. Sprint into a wall on the ground to smash through as before.
-- Try a move → Sidewalk places a pedestrian in front of you. Use the usual punch, grab and throw controls. People follow local sidewalk routes and flee nearby destruction. Comic gore is on by default. Select Pedestrians for no gore or No pedestrians to disable the crowd. Your choice is saved on this device.
+The game uses Xbox-style labels for standard browser gamepads. Touch buttons change with the Brute's current action and what is within reach. If the touch controls disappear, check for a connected gamepad. Disconnect it and tap the screen to return to touch input.
 
-## Pedestrian update
+| Action | Touch | Keyboard and mouse | Xbox-style controller |
+| --- | --- | --- | --- |
+| Move | Left stick | WASD, hold Z to walk | Left stick |
+| Look | Drag open screen space | Drag with left mouse button | Right stick |
+| Lock or release | Tap Lock | B | Click right stick |
+| Switch target | Swipe Lock or tap a target | Left or right bracket | Flick right stick, then recenter |
+| Sprint / air dash | Sprint / Dash | Shift | RT |
+| Jump / charge jump | Tap or hold Jump | Space | A |
+| Punch / charge punch | Tap or hold Punch | F | RB |
+| Lift, grab, throw, or drop chain | Context button | G | LB |
+| Slam / airborne pound | Slam / Pound | E | B |
+| Tendril sweep / aimed lash | Tap / hold Lash | Tap / hold right mouse button | Tap / hold LT |
+| Use held object ability | Split, Surf, Shed, Exit, or BioBomb | X | D-pad Up |
+| Full island map | Tap minimap | M | D-pad Down |
+| Quick turn | Game → Quick turn | Q | Y |
+| City overview | Controls → City overview | V | X |
+| Face camera | Controls → Face camera | C | Menu / Start |
+| Restart run | Game → Restart run | R | View / Back |
 
-Use Try a move → Sidewalk. Face the pedestrian and press G, LB or Lift for a one-handed hold. Press again to throw. Hold and release punch for a charged hit. Comic gore adds impact spray, severed arms on heavy impacts, and temporary wall and pavement stains. Select Pedestrians to turn off gore.
+### Targeting and traversal
 
-The pedestrian uses [Casual Walker](https://tevy.dev/models/casual-walker) by tevy.dev (CC0), with adapted animation, geometry and comic shading.
+- **Hard lock** tracks a person or vehicle while you move. Tap a specific target on the screen to select it directly. A charged punch still needs reach. The reticle warns when cover blocks the attack. A throw can lead a moving target, but it still follows a physical trajectory.
+- **Melee** uses three timed punches for a finisher. Hold and release for a power punch. Hold Slam on the ground to charge it.
+- **Wall movement** starts by moving toward a wall while holding Jump. Climb to vault onto the roof. Sprint parallel to a wall and jump to run along it. Jump again to kick away or punch to breach it. Sprint straight through a ground-floor wall to enter by force.
+- **Tendrils** sweep on a quick tap. Hold to charge, aim, and release to pull a person or vehicle or tear into a surface.
 
-## Release checks
+### Objects and destruction
 
-The ARTELL playtest workflow gates Pages on eight gameplay suites and a visual smoke test. All gameplay assertions and simulation steps run. Checkpoint mode suppresses intermediate WebGL draws during scripted advances. The visual test uses normal rendering on desktop and mobile layouts. Timing numbers from checkpoint mode are unsuitable for performance profiling.
+| Find | Try |
+| --- | --- |
+| Cars, pickups, vans, and trucks | Punch the side, land on the roof, or throw one into another vehicle. Repeated impacts deform the body and frame. |
+| A held car | Split it into gauntlets. Punch with them or use Shed to launch them. |
+| A loaded semi or trailer | Use Surf, steer and boost down the street, then jump off to send the deck forward. Exit dismounts normally. |
+| A construction site | Approach the chain, grab it with both hands, and chain attacks into a reverse swing and overhead slam. Use Drop to release it. |
+| Trees and lamp posts | Uproot one, swing it, then throw it forward. |
+| A held pedestrian | Throw, or use BioBomb with comic gore enabled. |
+| Buildings and fuel stations | Compare a glancing hit with a direct one. Break furniture, damage supports, or hit pumps to trigger a chain reaction. |
 
-After a successful main release, ARTELL full render checks out that exact revision and repeats the original eight suites with full drawing. This separate result does not block publication or roll it back. Inspect failures in Actions. Both workflows can be started manually. The ci/benchmark-checkpoints branch runs the quick checks without deploying.
+For a repeatable solo setup, open **Game → Practice a move**. Try **Semi throw**, **Wall practice**, **Sidewalk**, **Chain practice**, **Construction site**, **Collapse**, **Pileup**, or **Police roadblock**. Police can pursue, call reinforcements, and set up roadblocks.
+
+## Invite friends
+
+1. Everyone should load the same current build. The host can use a phone or computer. Open **Co-op → Host world**.
+2. Choose **Share invite** or **Copy invite**. Send the complete link privately, including everything after the # sign.
+3. Friends open that link and choose **Join world**. A room has four seats including the host. The ordinary public URL opens the game without joining a room.
+4. Use the minimap or full map to regroup. Yellow marks your position. Numbered markers identify other players.
+
+Keep the host tab active. The game can migrate hosting to a remaining player when the host leaves. After a handoff, ask the new host for a fresh invitation. If a phone suspends the browser or the network blocks a connection, you may need to reconnect. The world is temporary and ends when the last player leaves.
+
+Co-op is an experimental shared simulation. Players can see one another, shared structural damage, vehicles, police, and carried objects. Small debris and visual effects can differ between devices. If something diverges, capture both views and tell us which player was hosting.
+
+Use trusted friends only. Online play uses PeerJS signaling and WebRTC. Direct connections can expose network addresses to peers. Treat the invitation as private. Remove the entire invite fragment from screenshots, logs, and bug reports. There is no public matchmaking.
+
+## City, display, and performance
+
+- **City → City size and seed** lets you enter a seed. Share the seed to reproduce a layout on the same build. A seed does not restore prior damage. Changing city size, seed, or traffic restarts the scene.
+- **City → Traffic density** offers Parked only, Light, Normal, or Busy. Try Light when comparing devices in the same location.
+- **Controls** includes touch opacity and vibration. Rumble depends on browser and device support.
+- **Display → Resolution** defaults to Auto. On desktop, Auto adjusts render resolution during sustained slowdowns. Native and Sharp increase the workload on high-density displays. The 1× CSS option uses one render pixel per CSS pixel within device limits.
+- **Display → Frame limit** toggles the 60 FPS cap. The on-screen FPS badge shows the current rate during play. Use **Display → Frame statistics** for frame timing, draw calls, and debris counts.
+
+### What to test in this build
+
+| Area | Reproduction step | Watch for |
+| --- | --- | --- |
+| MacBook or high-density desktop | Start with Auto and the 60 FPS cap. Sprint into traffic, then air-dash through a building. | Report normal FPS, lowest FPS, and how long recovery takes. |
+| Pedestrians | Trigger panic, then watch nearby and distant runners. | Feet sliding, frozen legs, or sudden position jumps. |
+| Vehicle frame | Hit the side of a semi, then repeat with a smaller vehicle. | A straight deck or underside sticking through a dent. |
+| Central storefront | Inspect the columns before impact, then destroy one support. | Missing strips before damage, or gaps on upper floors that still have support. |
+| Rooftop equipment | Punch a dish, then try a charged tendril on another. | A visible dish with no hit response or an invisible obstacle after destruction. |
+
+If an update appears missing, reload the public URL in a fresh tab. A downloaded HTML copy stays at the version you downloaded. For a useful report include the device, OS, browser, seed, district, input method, display settings, solo or co-op role, and the shortest steps that reproduce it. A short clip showing the FPS badge helps.
+
+## Running the packaged build and tests
+
+The release is a self-contained [site/index.html](site/index.html). Download the raw file and open it in Chrome for a local solo copy, or serve it from the repository root with Python 3.
+
+~~~sh
+python -m http.server 8080 --bind 127.0.0.1 --directory site
+~~~
+
+Open [localhost:8080](http://localhost:8080/). Use the public HTTPS site for phone invites. The repository contains the bundled game. Editing the release file directly can be overwritten by the next build.
+
+The browser suites use Node.js 24, Playwright, and Google Chrome. Run from the repository root with Chrome installed.
+
+~~~sh
+npm install --no-save --no-audit --no-fund playwright@1.62.1
+node mechanics.cjs
+node drivemobile.cjs
+node visual.cjs
+~~~
+
+The other suites are trafficCheck, chaos, freight, combat, traversal, and people. Each is a standalone .cjs file. Test runs can write screenshots into the current directory.
+
+### How a release reaches Pages
+
+1. [ARTELL playtest](.github/workflows/play.yml) runs eight gameplay suites plus a desktop and mobile visual smoke test. Checkpoint mode skips intermediate GPU draws while retaining simulation steps and assertions. Its timings are unsuitable for FPS comparisons.
+2. Passing main builds package the site directory and deploy it to GitHub Pages. The benchmark branch runs checks without publishing.
+3. [ARTELL full render](.github/workflows/full.yml) repeats the eight gameplay suites against the released revision with all draws enabled. This follow-up runs separately and does not automatically roll back a release. Check [Actions](https://github.com/unfoldedtree/artell-playtest/actions) for both results.
+
+## Credits
+
+The build includes adapted [Casual Walker](https://tevy.dev/models/casual-walker) by tevy.dev, Quaternius Downtown City MegaKit Standard and Universal Animation Library Standard assets under CC0, and an adapted Berserker by Fliqpy717 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the end of [the packaged HTML](site/index.html) for asset modifications, credits, and bundled software notices, including Three.js, Rapier, and PeerJS.
