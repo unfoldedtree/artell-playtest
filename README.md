@@ -79,7 +79,7 @@ Use trusted friends only. Online play uses PeerJS signaling and WebRTC. Direct c
 - **City → Traffic density** offers Parked only, Light, Normal, or Busy. Try Light when comparing devices in the same location.
 - **Controls** includes touch opacity and vibration. Rumble depends on browser and device support.
 - **Display → Resolution** defaults to Auto. On desktop, Auto adjusts render resolution during sustained slowdowns. Native and Sharp increase the workload on high-density displays. The 1× CSS option uses one render pixel per CSS pixel within device limits.
-- **Display → Frame limit** toggles the 60 FPS cap. The on-screen FPS badge shows the current rate during play. Use **Display → Frame statistics** for frame timing, draw calls, and debris counts.
+- **Display → Frame limit** toggles the 60 FPS cap. The on-screen FPS badge shows the current rate during play. Tap the FPS badge or press **F3** for live diagnostics. The overlay remembers your choice. GPU timing depends on browser support. For screenshots, include the resolution, frame and main-thread p95, and GPU sample. Use **Display → Frame statistics** for frame timing, draw calls, and debris counts.
 
 ### What to test in this build
 
