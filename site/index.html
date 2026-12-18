@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARTELL | Motor Lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARTELL | Motor Lab</title><link rel="manifest" href="./app.webmanifest">
+<meta name="theme-color" content="#101724">
+<script>
+(()=>{
+ if(!isSecureContext||location.protocol==='file:'||location.hash==='#test')return
+ navigator.serviceWorker?.register('./sw.js').catch(console.warn)
+})()
+</script>
+
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101724;color:#fff;font:600 15px "Segoe UI",sans-serif;overflow:hidden;user-select:none}canvas{display:block}#hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#10132166,transparent 22%,transparent 78%,#10132196);text-shadow:0 1px 4px #101321}header,footer{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:16px}header{top:5%;justify-content:space-between;align-items:start}section{padding:13px 22px 15px;background:#11182ae6;border-left:4px solid #ff743e;box-shadow:0 6px 23px #11162933}b{display:block;font:bold italic clamp(17px,2vw,28px) Arial;letter-spacing:-.5px;margin-top:4px}small{font-size:11px;letter-spacing:2px;color:#ffd4a6}em{font-size:24px;color:#ff9263;font-style:normal}footer{bottom:4%;justify-content:center;flex-wrap:wrap;gap:12px 22px}span{white-space:nowrap}kbd{font:700 12px Arial;background:#141a29de;padding:5px 9px;border:1px solid #ffffff80;border-radius:4px;color:#ffdbb8;margin-right:4px}#load{position:absolute;top:46%;width:100%;text-align:center;letter-spacing:2px}#badge{text-align:right}#stat{font:bold 13px monospace;margin-top:6px}#flag{font-size:13px;color:#ffd9bf}#action{position:absolute;bottom:13%;width:100%;text-align:center;letter-spacing:3px;font:bold italic 18px Arial;color:#fff0c5}body.play canvas{cursor:crosshair}@media(max-width:850px){footer{font-size:12px;gap:9px}section{padding:8px}small{font-size:9px}}
 html,body,canvas,#touch{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}
