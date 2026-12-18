@@ -13,7 +13,14 @@ You start as the Brute. Tap **HUNTER** at the top center, press **N**, or use **
 - Tap **LINE** to zip toward an anchor. Hold to swing and release to launch. On desktop use the right mouse button.
 - Sprint toward a wall to run up it. Jump to kick away. Sprint through traffic to vault vehicles.
 - Try transforming during a jump or after releasing a swing. You keep your momentum. Other players can see the change.
-- The Hunter focuses on traversal in this build. Switch back to the Brute for heavy attacks and vehicle grabs.
+- While swinging between towers, press Jump with another anchor available on the opposite side to load a two-tendril launch. Keep holding the line through the launch.
+- Use the Hunter's melee attack in sequence for chained blade strikes. Switch back to the Brute for heavy attacks and vehicle grabs.
+
+## Vertical city
+
+Try island seed **847291** and head to the finance district. Look for the 50-story tower and skybridges. Try swinging between the towers as the Hunter or ground-pounding from above as the Brute. Other seeds generate their own landmark placement. Tall offices mix studios, executive suites, meeting rooms, lounges, operations and records floors.
+
+The game uses travel direction and speed to prepare nearby floors. Distant glass obscures interiors until you get closer. Leaving a district can unload furnishings, but structural damage and broken furniture stay recorded for the current run. Returning to the same seed after a restart creates an intact city. Loose rubble, particles and individual debris paths are temporary.
 
 ## First five minutes
 
