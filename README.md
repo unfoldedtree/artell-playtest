@@ -18,9 +18,23 @@ You start as the Brute. Tap **HUNTER** at the top center, press **N**, or use **
 
 ## Vertical city
 
-Try island seed **847291** and head to the finance district. Look for the 50-story tower and skybridges. Try swinging between the towers as the Hunter or ground-pounding from above as the Brute. Other seeds generate their own landmark placement. Tall offices mix studios, executive suites, meeting rooms, lounges, operations and records floors.
+Try island seed **847291** and head to the finance district. Look for the 50-story tower and skybridges. Try swinging between the towers as the Hunter or ground-pounding from above as the Brute. Other seeds generate their own landmark placement. Tall offices draw from twelve seeded layouts, including trading floors, research labs, legal suites, cafeterias and sky clubs.
 
-The game uses travel direction and speed to prepare nearby floors. Distant glass obscures interiors until you get closer. Leaving a district can unload furnishings, but structural damage and broken furniture stay recorded for the current run. Returning to the same seed after a restart creates an intact city. Loose rubble, particles and individual debris paths are temporary.
+The game uses travel direction and speed to prepare nearby floors. Distant glass obscures interiors until you get closer. Leaving a district can unload furnishings. The game tracks damaged sections and broken furniture until crews repair them. Returning to the same seed after a restart creates an intact city. Loose rubble, particles and individual debris paths are temporary.
+
+## Reconstruction
+
+Damage a building, then take everyone at least 65 meters beyond its footprint. After one uninterrupted minute away, repairs start at the lowest damaged level. To watch, find a rooftop across the district with a clear view. Returning pauses the job and restarts the one-minute wait. Completed work stays in place and can be damaged again.
+
+| Fully destroyed site | Approximate time away, including the initial wait |
+| --- | --- |
+| Townhouse | 5 minutes |
+| Church | 7 minutes |
+| 50-story finance tower | 10 minutes |
+
+Partial repairs are quicker. Debris still moving, a vehicle blocking a repair, or damage at the other end of a bridge can delay work. The clock runs during active gameplay. In co-op the host schedules repairs and sends changes to guests. A host change can restart the wait, while completed stages remain.
+
+Look for scaffold bracing, work lights, saws, lumber and toolboxes on active floors. Return midway to explore and break the equipment. Hard-hat workers use pedestrian movement. Construction advances by building section independently of their walking routes.
 
 ## First five minutes
 
