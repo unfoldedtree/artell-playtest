@@ -34,6 +34,10 @@ Damage a building, then take everyone at least 65 meters beyond its footprint. A
 
 Partial repairs are quicker. Debris still moving, a vehicle blocking a repair, or damage at the other end of a bridge can delay work. The clock runs during active gameplay. In co-op the host schedules repairs and sends changes to guests. A host change can restart the wait, while completed stages remain.
 
+Single missing exterior walls get a local scaffold, framing and temporary plywood. Scattered wall repairs move between affected bays from the bottom up. Major rebuilds progress through structure, framing, electrical work and finishing.
+
+Office towers also have seeded restrooms every four floors, with breakable stalls and vanities. A nearby mirror reflects the local character and building interior at up to 20 updates per second.
+
 Look for scaffold bracing, work lights, saws, lumber and toolboxes on active floors. Return midway to explore and break the equipment. Hard-hat workers use pedestrian movement. Construction advances by building section independently of their walking routes.
 
 ## First five minutes
