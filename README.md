@@ -8,6 +8,15 @@ ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Bru
 
 [Street dialogue guide](DIALOGUE.md) — all 15 lines, speakers, triggers, delivery and cooldowns.
 
+## Hunter editor
+
+Open **Pause → Game → Hunter editor → Customize**. Drag the preview to turn, switch between face and full body, or choose **Randomize**. Save to equip the look. **Starting form** controls which form you enter on the next launch.
+
+- **Body and Face** include gender, proportions, skin, jaw, eyes, facial hair and voice samples. The voice choice is saved for future player dialogue.
+- **Hair** includes six cuts, a shaved option, dye, a cap and shades. The cap hides hair while equipped.
+- **Gear** includes a field jacket, crew tee, track jacket, hoodie, varsity jacket, denim jacket and sport tee, plus fabric colors, pants, footwear and collar choices. **Bio** controls trim and mutation effects on compatible clothing.
+- Appearance is stored in this browser on this device. Updating the build leaves the saved profile in place. Clearing site data removes it. Co-op shares appearance choices with other players. Everyone should reload the current build before joining.
+
 ## Hunter traversal
 
 You start as the Brute. Tap **HUNTER** at the top center, press **N**, or use **D-pad left**. The button names the form you will become. Switch back with **BRUTE**. Release held objects before switching.
@@ -131,7 +140,7 @@ If an update appears missing, reload the public URL in a fresh tab. A downloaded
 
 ## Running the packaged build and tests
 
-The release is a self-contained [site/index.html](site/index.html). Download the raw file and open it in Chrome for a local solo copy, or serve it from the repository root with Python 3.
+The game is packaged in [site/index.html](site/index.html). Recorded speech loads on demand from [site/audio](site/audio). Keep these together and serve the site over HTTP or HTTPS for voice playback. Previously played lines can be reused across updates while cached. To run locally, serve from the repository root with Python 3.
 
 ~~~sh
 python -m http.server 8080 --bind 127.0.0.1 --directory site
