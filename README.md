@@ -2,9 +2,18 @@
 
 **[Play ARTELL in your browser](https://unfoldedtree.github.io/artell-playtest/)** · [Release checks](https://github.com/unfoldedtree/artell-playtest/actions) · [Report a bug](https://github.com/unfoldedtree/artell-playtest/issues)
 
-ARTELL is a comic-style superhero sandbox. Play as the Brute, explore a seeded island city, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
+ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore a seeded island city, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
 
 **Content warning** — The game includes violence against people and police, blood, and dismemberment. Comic gore is on by default. In **City → Pedestrians**, select **Gore off** to keep the crowd or **No pedestrians** to remove it.
+
+## Hunter traversal
+
+You start as the Brute. Tap **HUNTER** at the top center, press **N**, or use **D-pad left**. The button names the form you will become. Switch back with **BRUTE**. Release held objects before switching.
+
+- Tap **LINE** to zip toward an anchor. Hold to swing and release to launch. On desktop use the right mouse button.
+- Sprint toward a wall to run up it. Jump to kick away. Sprint through traffic to vault vehicles.
+- Try transforming during a jump or after releasing a swing. You keep your momentum. Other players can see the change.
+- The Hunter focuses on traversal in this build. Switch back to the Brute for heavy attacks and vehicle grabs.
 
 ## First five minutes
 
