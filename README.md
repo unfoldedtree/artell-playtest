@@ -6,6 +6,8 @@ ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Bru
 
 **Content warning** — The game includes violence against people and police, blood, and dismemberment. Comic gore is on by default. In **City → Pedestrians**, select **Gore off** to keep the crowd or **No pedestrians** to remove it.
 
+[Street dialogue guide](DIALOGUE.md) — all 15 lines, speakers, triggers, delivery and cooldowns.
+
 ## Hunter traversal
 
 You start as the Brute. Tap **HUNTER** at the top center, press **N**, or use **D-pad left**. The button names the form you will become. Switch back with **BRUTE**. Release held objects before switching.
