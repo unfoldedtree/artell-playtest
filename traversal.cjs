@@ -23,7 +23,7 @@ await k.press('f');await go(12);a=await result('breach');assert(a.breaches===1&&
 await keys(['d','Shift','Space'],false)
 await start();await keys(['w','Shift']);await go(43);a=await result('sprint');assert(a.z< -8&&a.breaks>=2&&!a.runMode)
 await keys(['w','Shift'],false)
-await start();await keys(['d','Shift']);await k.press('Space');await go(64)
+await start();await keys(['d','Shift']);await k.press('Space');await go(69)
 a=await result('corner');assert(a.x>6&&a.z<0&&a.runMode==='run')
 await k.press('Space');await go(10);a=await result('jump off');assert(!a.runMode&&a.x>8)
 await keys(['d','Shift'],false)
