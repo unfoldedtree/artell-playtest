@@ -4,6 +4,14 @@
 
 ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore a seeded island city, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
 
+[Premise](LORE.md) · [Design principles](DESIGN.md) · [Roadmap and assignments](ROADMAP.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md) � [Four-player acceptance](COOP.md) · [Enemy and damage plan](ENEMY-ROADMAP.md)
+
+| Hunter · Tendril traversal | Brute · Ground slam |
+| --- | --- |
+| [![Hunter swinging between glass towers](docs/images/hunter-swing.jpg)](docs/images/hunter-swing.jpg) | [![Brute breaking a storefront with a radial slam](docs/images/brute-slam.jpg)](docs/images/brute-slam.jpg) |
+
+Captured in-engine with the HUD hidden. Open either frame for the full image.
+
 **Content warning** — The game includes violence against people and police, blood, and dismemberment. Comic gore is on by default. In **City → Pedestrians**, select **Gore off** to keep the crowd or **No pedestrians** to remove it.
 
 [Street dialogue guide](DIALOGUE.md) — all 15 lines, speakers, triggers, delivery and cooldowns.
@@ -69,20 +77,21 @@ The game uses Xbox-style labels for standard browser gamepads. Touch buttons cha
 | --- | --- | --- | --- |
 | Move | Left stick | WASD, hold Z to walk | Left stick |
 | Look | Drag open screen space | Drag with left mouse button | Right stick |
-| Lock or release | Tap Lock | B | Click right stick |
+| Lock or release | Tap Lock | B | Hold LT |
 | Switch target | Swipe Lock or tap a target | Left or right bracket | Flick right stick, then recenter |
 | Sprint / air dash | Sprint / Dash | Shift | RT |
 | Jump / charge jump | Tap or hold Jump | Space | A |
-| Punch / charge punch | Tap or hold Punch | F | RB |
-| Lift, grab, throw, or drop chain | Context button | G | LB |
-| Slam / airborne pound | Slam / Pound | E | B |
-| Tendril sweep / aimed lash | Tap / hold Lash | Tap / hold right mouse button | Tap / hold LT |
-| Use held object ability | Split, Surf, Shed, Exit, or BioBomb | X | D-pad Up |
-| Full island map | Tap minimap | M | D-pad Down |
-| Quick turn | Game → Quick turn | Q | Y |
-| City overview | Controls → City overview | V | X |
-| Face camera | Controls → Face camera | C | Menu / Start |
-| Restart run | Game → Restart run | R | View / Back |
+| Melee / charge melee | Tap or hold attack | F | X |
+| Grab or drop / Hunter reel | Context button | G | Y |
+| Throw held cargo | Throw | G | Tap or hold RB |
+| Brute slam / Hunter launch or dive | Context button | E | B |
+| Tendril / traversal line | Lash or Line | Right mouse button | RB |
+| Held vehicle ability | Context button | X | X |
+| Transform | Form button | N | D-pad left |
+| Full island map | Tap minimap | M | View / Back |
+| Pause | Pause | Esc | Menu / Start |
+
+These are default bindings. Check the pause menu for your current mappings. While locked on in the air, tap melee to pursue a target or hold and release to charge. The downward attack stays separate. The Hunter can jump again in midair and refresh the extra jump with a successful zip or swing.
 
 ### Targeting and traversal
 
