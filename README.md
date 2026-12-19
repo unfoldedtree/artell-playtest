@@ -2,7 +2,7 @@
 
 **[Play ARTELL in your browser](https://unfoldedtree.github.io/artell-playtest/)** · [Release checks](https://github.com/unfoldedtree/artell-playtest/actions) · [Report a bug](https://github.com/unfoldedtree/artell-playtest/issues)
 
-ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore a seeded island city, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
+ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore a seeded five-borough New York City, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
 
 [Premise](LORE.md) · [Design principles](DESIGN.md) · [Roadmap and assignments](ROADMAP.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md) � [Four-player acceptance](COOP.md) · [Enemy and damage plan](ENEMY-ROADMAP.md)
 
@@ -15,6 +15,12 @@ Captured in-engine with the HUD hidden. Open either frame for the full image.
 **Content warning** — The game includes violence against people and police, blood, and dismemberment. Comic gore is on by default. In **City → Pedestrians**, select **Gore off** to keep the crowd or **No pedestrians** to remove it.
 
 [Street dialogue guide](DIALOGUE.md) — all 15 lines, speakers, triggers, delivery and cooldowns.
+
+## New York City
+
+New games open in Manhattan. Use the city selector to switch to **Island city** or change the seed. The NYC layout uses approximate coastlines and bridge locations with generated streets and buildings. An invite carries the map and seed. Join with the same version of the game.
+
+Open the NYC atlas with **View**, **M** or a tap on the minimap. Pan with the left stick or D-pad, zoom with LT and RT, cycle boroughs with LB and RB, and inspect a lot with A. X fits the city, Y centers on your player and B closes the atlas.
 
 ## Hunter editor
 
@@ -65,7 +71,7 @@ Look for scaffold bracing, work lights, saws, lumber and toolboxes on active flo
 2. Face a parked car. Lock on, circle it with the movement stick, then hold Punch and release. Try switching to a second vehicle before the next hit.
 3. Get close to another car, lift it, then select a target down the street. Use the curved guide to aim and press Throw. A wall, obstacle, or moving target can change where the car lands.
 4. Hold Jump for height, then use Pound in the air. Try charging another jump before touchdown to keep your momentum.
-5. Open the minimap to see your island, city seed, and teammates. The world keeps moving while the full map is open.
+5. Open the minimap to inspect the city and locate teammates. The world keeps moving while the full map is open.
 
 On a phone, tap **Pause** in the upper left. On desktop, press **Esc**. The **Game** menu includes **Respawn nearby** to recover health and clear pursuit while keeping city damage. **Restart run** rebuilds the city. Practice scenes also restart the run.
 
@@ -88,7 +94,7 @@ The game uses Xbox-style labels for standard browser gamepads. Touch buttons cha
 | Tendril / traversal line | Lash or Line | Right mouse button | RB |
 | Held vehicle ability | Context button | X | X |
 | Transform | Form button | N | D-pad left |
-| Full island map | Tap minimap | M | View / Back |
+| Full city map | Tap minimap | M | View / Back |
 | Pause | Pause | Esc | Menu / Start |
 
 These are default bindings. Check the pause menu for your current mappings. While locked on in the air, tap melee to pursue a target or hold and release to charge. The downward attack stays separate. The Hunter can jump again in midair and refresh the extra jump with a successful zip or swing.
@@ -119,7 +125,7 @@ For a repeatable solo setup, open **Game → Practice a move**. Try **Semi throw
 1. Everyone should load the same current build. The host can use a phone or computer. Open **Co-op → Host world**.
 2. Choose **Share invite** or **Copy invite**. Send the complete link privately, including everything after the # sign.
 3. Friends open that link and choose **Join world**. A room has four seats including the host. The ordinary public URL opens the game without joining a room.
-4. Use the minimap or full map to regroup. Yellow marks your position. Numbered markers identify other players.
+4. Use the minimap or full map to regroup. Yellow marks your position. Teammates appear in turquoise on the NYC atlas.
 
 Keep the host tab active. The game can migrate hosting to a remaining player when the host leaves. After a handoff, ask the new host for a fresh invitation. If a phone suspends the browser or the network blocks a connection, you may need to reconnect. The world is temporary and ends when the last player leaves.
 

@@ -30,6 +30,27 @@ const { pathToFileURL } = require('node:url')
       },'data:image/png;base64,'+img.toString('base64'))
       console.log(mobile?'mobile':'desktop',score,'quantized colors')
       assert(score>24,'Blank or extremely low-detail scene')
+      if(mobile){
+ const p=page
+ assert.equal(await p.inputValue('#grid'),'nyc')
+ await p.waitForTimeout(600)
+  await p.evaluate(()=>{window.pad={axes:[0,0,0,0],buttons:Array.from({length:17},()=>({value:0,pressed:false})),connected:true,mapping:'standard',id:'Xbox'};navigator.getGamepads=()=>[pad]})
+ const key=async(i,v=1)=>{await p.evaluate(([i,v])=>{pad.buttons[i]={value:v,pressed:!!v}},[i,v]);await p.waitForTimeout(600)}
+ const tap=async i=>{await key(i);await key(i,0)}
+ await tap(8)
+ await p.waitForSelector('#nycAtlas',{timeout:15000})
+ const f=await (await p.waitForSelector('#nycAtlas')).contentFrame()
+ await f.waitForFunction(()=>typeof padActive!=='undefined'&&padActive,null,{timeout:6000})
+ const state=()=>f.evaluate(()=>[x,y,s])
+ const start=await state();await tap(7);assert((await state())[2]>start[2])
+ await tap(6);await tap(15);assert((await state())[0]>start[0])
+ await tap(5);await tap(0);console.log('inspect',await f.innerText('#info'))
+ assert((await f.innerText('#info')).includes('floors'))
+ await tap(3);console.log(start,await state());assert.equal((await state())[2],start[2])
+ await tap(1);assert(!await p.$('#nycAtlas'))
+ console.log('pad passed')
+
+      }
       await page.close()
     }
   } finally { await browser.close() }
