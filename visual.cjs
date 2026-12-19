@@ -1,6 +1,15 @@
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
+const fs=require('node:fs')
+const release=JSON.parse(fs.readFileSync('./site/release.json','utf8'))
+const start=fs.readFileSync('./site/index.html','utf8').slice(0,12000)
+assert.match(start,/rel="manifest" href="\.\/app\.webmanifest"/)
+assert(start.includes('content="'+release.version+'"')&&/^[a-f0-9]{16}$/.test(release.version))
+assert(start.includes("serviceWorker.register('./sw.js'")&&start.includes('installArtell')&&start.includes('beforeinstallprompt'))
+const manifest=JSON.parse(fs.readFileSync('./site/app.webmanifest','utf8'))
+for(const item of manifest.icons)assert(fs.existsSync('./site/'+item.src))
+assert(fs.existsSync('./site/sw.js'))
 ;(async () => {
   const browser = await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
   try {

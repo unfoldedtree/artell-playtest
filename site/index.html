@@ -1,4 +1,86 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARTELL | Motor Lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ARTELL | Motor Lab</title><link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./192.png">
+<meta name="theme-color" content="#101724">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="artell-release" content="f5a905ff90539bcf">
+<style>
+#artellCard{position:fixed;z-index:20030;top:max(9px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(420px,85vw);padding:12px 15px;background:#121a2bf7;color:#fff;border:1px solid #66728b;border-left:5px solid #ff6337;border-radius:8px;font:600 14px/1.35 system-ui;box-shadow:0 6px 25px #0008;pointer-events:auto}
+#artellCard strong{font:italic 900 19px Arial;color:#ffcb84}
+#artellCard p{margin:4px 0 9px}
+#artellCard button,#settingsHost #installArtell{display:inline-block;color:white;background:#303e58;border:1px solid #8794ad;border-radius:6px;padding:8px 12px;font:800 14px system-ui;margin-right:6px;touch-action:manipulation}
+#artellCard button:first-of-type,#settingsHost #installArtell{background:#b43618;border-color:#ff7948}
+</style>
+<script>
+(()=>{
+ const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches&&!document.fullscreenElement
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ let deferred,installed=!!standalone(),button,card,offered=false,newer=false
+ const version=document.querySelector('meta[name=artell-release]').content
+ function dismiss(){card?.remove();card=null}
+ function show(title,info,actions){
+  dismiss()
+  card=document.createElement('section');card.id='artellCard';card.setAttribute('role','dialog');card.setAttribute('aria-label',title)
+  const h=document.createElement('strong'),p=document.createElement('p')
+  h.textContent=title;p.textContent=info;card.append(h,p)
+  for(const [name,fn] of actions){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{dismiss();fn?.()};card.append(b)}
+  for(const e of ['pointerdown','pointerup','touchstart','touchend','click'])card.addEventListener(e,e=>e.stopPropagation())
+  document.body.append(card)
+ }
+ function refresh(){
+  if(!button)return
+  button.textContent=newer?'Update':installed?'Check updates':'Install'
+  button.closest('.setting').querySelector('p').textContent=newer?'A new build is ready. Reloading ends this run.':installed?'Installed. Online launches check for the latest build.':'Add the full-screen game to your home screen.'
+ }
+ async function install(){
+  if(newer)return update()
+  if(installed)return check(true)
+  if(deferred){
+   const event=deferred;deferred=null
+   try{await event.prompt();const choice=await event.userChoice;if(choice.outcome==='accepted')installed=true;refresh();return}catch{}
+  }
+  show('Install ARTELL',ios?'Open this page in Safari. Tap Share, then Add to Home Screen. Enable Open as Web App if shown, then tap Add.':'In Chrome, open the browser menu and choose Install app or Add to Home screen, then Install. If it’s already installed, open ARTELL from your home screen.',[['Got it']])
+ }
+ function offer(){
+  if(offered||!button||installed||card||(!deferred&&!ios)||location.hash||document.body.classList.contains('paused'))return
+  try{if(localStorage.getItem('artell.webChoice'))return}catch{}
+  offered=true
+  show('Install ARTELL','Play full screen from your home screen.',[['Install',install],['Play on web',()=>{try{localStorage.setItem('artell.webChoice','web')}catch{}}]])
+ }
+ function update(){
+  show('New build available','Reload to play the latest version. This ends the current run.',[['Reload',()=>location.reload()],['Later']])
+ }
+ async function check(manual=false){
+  try{
+   const r=await fetch('./release.json?t='+Date.now(),{cache:'no-store'})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(!data.version)throw Error()
+   newer=data.version!==version;refresh()
+   if(newer&&(manual||!card))update()
+   else if(manual)show('Up to date','You have the latest public build.',[['OK']])
+  }catch{if(manual)show('Update check unavailable','Reconnect and try again. Your current game is still available.',[['OK']])}
+ }
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;offer()})
+ addEventListener('appinstalled',()=>{installed=true;deferred=null;dismiss();refresh()})
+ addEventListener('DOMContentLoaded',function mountApp(){
+  const panel=document.querySelector('#settingsHost > div')
+  if(location.protocol==='file:')return
+  if(!panel){const host=document.getElementById('settingsHost');if(host){const observer=new MutationObserver(()=>{observer.disconnect();mountApp()});observer.observe(host,{childList:true})}return}
+  const row=document.createElement('div');row.className='setting'
+  row.innerHTML='<div><strong>ARTELL app</strong><p></p></div><aside><button id="installArtell"></button></aside>'
+  button=row.querySelector('button');button.onclick=install;panel.insertBefore(row,panel.children[1]||null)
+  refresh();offer()
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('ARTELL offline cache unavailable',e))
+  if(installed)check()
+  let hidden=0
+  document.addEventListener('visibilitychange',()=>{
+   if(document.hidden)hidden=Date.now()
+   else if(installed&&hidden&&Date.now()-hidden>3000)check()
+  })
+ })
+})()
+</script>
+
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101724;color:#fff;font:600 15px "Segoe UI",sans-serif;overflow:hidden;user-select:none}canvas{display:block}#hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#10132166,transparent 22%,transparent 78%,#10132196);text-shadow:0 1px 4px #101321}header,footer{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:16px}header{top:5%;justify-content:space-between;align-items:start}section{padding:13px 22px 15px;background:#11182ae6;border-left:4px solid #ff743e;box-shadow:0 6px 23px #11162933}b{display:block;font:bold italic clamp(17px,2vw,28px) Arial;letter-spacing:-.5px;margin-top:4px}small{font-size:11px;letter-spacing:2px;color:#ffd4a6}em{font-size:24px;color:#ff9263;font-style:normal}footer{bottom:4%;justify-content:center;flex-wrap:wrap;gap:12px 22px}span{white-space:nowrap}kbd{font:700 12px Arial;background:#141a29de;padding:5px 9px;border:1px solid #ffffff80;border-radius:4px;color:#ffdbb8;margin-right:4px}#load{position:absolute;top:46%;width:100%;text-align:center;letter-spacing:2px}#badge{text-align:right}#stat{font:bold 13px monospace;margin-top:6px}#flag{font-size:13px;color:#ffd9bf}#action{position:absolute;bottom:13%;width:100%;text-align:center;letter-spacing:3px;font:bold italic 18px Arial;color:#fff0c5}body.play canvas{cursor:crosshair}@media(max-width:850px){footer{font-size:12px;gap:9px}section{padding:8px}small{font-size:9px}}
 html,body,canvas,#touch{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}
