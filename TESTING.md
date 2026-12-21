@@ -36,3 +36,11 @@ Before publishing gameplay, record outstanding gaps and obtain preview approval.
 | Build and baseline | Scenario and input | Device and session | Expected / observed | Measurements and evidence | Remaining risk / owner |
 | --- | --- | --- | --- | --- | --- |
 | commit IDs | seed, route, repetitions | browser, hardware, player role | pass / fail / untested | clip, logs, frame times | next action |
+
+## Crime Radar and gang encounters
+
+1. Start with four players on the same version. Visit a stronghold. Compare roster, ranks, weapons, destroyed objects and known identities on each screen.
+2. Leave the host airborne while a guest approaches a patrol on foot. Confirm damage reaches the intended player once. Repeat behind intact cover.
+3. Transform in sight of a witness, leave the district and return. Reload the same seed after updating. Check identity, recognition and rank. Verify the guest's local world separately.
+4. Damage an exterior and an interior. Leave one player nearby and verify repairs wait. Move everyone away, revisit during reconstruction, then check completion after everyone leaves again.
+5. Record first contact with a speaking gang member and compare frame times on each device. Include the build, seed, phone model and whether the session used the installed app or a browser tab.

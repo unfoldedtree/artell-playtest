@@ -16,5 +16,7 @@ Record a new row when a choice affects more than one system. Keep superseded dec
 | D10 | Adopted | Keep plot reveals and credentials outside this public repository. Publish only the [premise](LORE.md). | The creator approves a specific disclosure. |
 | D11 | Proposed | Keep a separate private source repository, with curated public playtest artifacts here. | Source ownership, asset distribution and CI access are reviewed. |
 | D12 | Adopted | [Four-player performance and alignment](COOP.md) are acceptance criteria for every feature. Record the slowest seat and worst disagreement. | Revisit thresholds with measured device and network evidence. |
+| D13 | Adopted | The host orders reputation events. Each city tracks up to 500 people with ten memories each. Guests keep their own solo history. | Revisit if longer campaigns require older memories or cross-device saves. |
+| D14 | Adopted | Warm the shared speaking gang material during loading to prevent a first-encounter shader stall. | Repeat the cold-start combat trace when changing face or uniform shaders. |
 
 For a new decision, add the next ID, status, rationale, affected roadmap IDs, evidence and what would warrant changing it. A prototype does not establish a permanent design choice.

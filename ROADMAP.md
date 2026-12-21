@@ -4,6 +4,23 @@
 
 **Public baseline** [ec92f38](https://github.com/unfoldedtree/artell-playtest/commit/ec92f38). Both forms, transformations, the Hunter editor, directional defense, reversals, finishers, locked aerial melee, seeded districts, destruction, reconstruction, contextual dialogue and four-player play are in the playtest. See the [player guide](README.md) for controls.
 
+## Gangs and Consequences
+
+The public playtest includes five territorial gangs, destructible strongholds, rank-based outfits and weapons, Crime Radar, witness memories and succession. The next validation pass covers four separate phones, reconnects across districts and frame pacing in crowded fights. Please include the district, player role and form when reporting an issue.
+
+## Proposed city layout pass
+
+Let the district seed group adjoining lots into wider and deeper properties. Choose height independently. Mix narrow towers with low 2×1 retail buildings, 1×2 workshops, surface parking and usable parking garages. Keep roads clear and reserve connected pedestrian entrances and driveway access.
+
+Support L-shaped footprints in all four orientations. In the example below, B is one connected building and P is an open parking lot with street access. Generate exterior walls along the inside corner. The roof, interiors, collision and map must leave P clear.
+
+```
+P B
+B B
+```
+
+Version the layout rules before changing existing worlds. Verify that four clients agree on footprints, loading across district boundaries, navigation, ownership, damage and reconstruction. Preserve existing deeds, landmarks and saves.
+
 ## Work queue
 
 Owner means the person or agent actively editing the work. A dash means unassigned. Scope labels below describe responsibilities. Implementation source is maintained separately from this packaged repository.

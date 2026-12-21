@@ -2,9 +2,17 @@
 
 **[Play ARTELL in your browser](https://unfoldedtree.github.io/artell-playtest/)** · [Release checks](https://github.com/unfoldedtree/artell-playtest/actions) · [Report a bug](https://github.com/unfoldedtree/artell-playtest/issues)
 
-ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore a seeded five-borough New York City, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
+ARTELL is a comic-style superhero sandbox. Switch between the Hunter and the Brute, explore Drascopolis, a seeded city with five districts, punch through buildings, and turn vehicles and street furniture into weapons. Play solo or invite up to three friends. This repository contains the playable web build and its browser tests.
 
-[Premise](LORE.md) · [Design principles](DESIGN.md) · [Roadmap and assignments](ROADMAP.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md) � [Four-player acceptance](COOP.md) · [Enemy and damage plan](ENEMY-ROADMAP.md)
+[Premise](LORE.md) · [Design principles](DESIGN.md) · [Roadmap and assignments](ROADMAP.md) · [Decisions](DECISIONS.md) · [Testing](TESTING.md) · [Four-player acceptance](COOP.md) · [Enemy and damage plan](ENEMY-ROADMAP.md)
+
+## Gangs and Consequences
+
+Open **Crime Radar** on the in-game phone to see which gang holds each district. Select a gang and open **Hierarchy** to trace who reports to whom. Try visiting its stronghold, transforming in sight of a member, and returning later. Witnesses can recognize both forms. A survivor may remember the encounter, while a death can leave an opening for promotion.
+
+The five gangs use different equipment, from chains and crowbars to rifles and launchers. Rank changes affect outfits and weapons. Their clothing is also available in Hunter customization. Strongholds can be damaged and repaired. Reconstruction waits while a player remains nearby.
+
+Character histories are stored in the browser for that city. In co-op the host supplies the shared history. Joining a friend preserves your solo history. Clearing site data removes local saves.
 
 | Hunter · Tendril traversal | Brute · Ground slam |
 | --- | --- |
